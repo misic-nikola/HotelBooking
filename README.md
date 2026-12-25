@@ -28,6 +28,7 @@ Troslojna ASP.NET Core MVC web aplikacija za pretragu, filtriranje i rezervaciju
 
 
 
+
 \## Pokretanje projekta
 
 1\. Klonirajte repozitorijum i otvorite `HotelBooking.sln` u Visual Studio 2022.
@@ -39,4 +40,5 @@ Troslojna ASP.NET Core MVC web aplikacija za pretragu, filtriranje i rezervaciju
 &#x20;  ```powershell
 
 &#x20;  Update-Database -StartupProject Hotel.MVC
+
 
