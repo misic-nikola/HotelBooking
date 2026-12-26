@@ -1,0 +1,57 @@
+﻿@using Hotel.BLL.Models
+@using Hotel.DAL.Models
+@model List<Room>
+@{
+    ViewData["Title"] = "Pretraga soba";
+    var hotels = ViewBag.Hotels as List<global::Hotel.DAL.Models.Hotel> ?? new();
+    var filter = ViewBag.Filter as RoomFilter ?? new();
+}
+
+<h2 class="mb-3">Pretraga hotela i soba</h2>
+
+<form method="get" class="row g-2 mb-4 p-3 bg-light border rounded">
+    <div class="col-md-2">
+        <input type="text" name="City" value="@filter.City" class="form-control" placeholder="Grad" />
+    </div>
+    <div class="col-md-3">
+        <select name="HotelId" class="form-select">
+            <option value="">Svi hoteli</option>
+            @foreach (var h in hotels)
+            {
+                <option value="@h.Id" selected="@(filter.HotelId == h.Id)">@h.Name (@h.City)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="MinCapacity" value="@filter.MinCapacity" class="form-control" placeholder="Min. osoba" min="1" />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="MaxPrice" value="@filter.MaxPrice" class="form-control" placeholder="Maks. cena" step="100" />
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Filtriraj</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var room in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@room.Title (br. @room.RoomNumber)</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@room.Hotel.Name — @room.Hotel.City (@room.Hotel.Stars★)</h6>
+                    <p class="card-text">@room.Description</p>
+                    <div class="mt-auto">
+                        <p class="mb-2">
+                            <strong>Kapacitet:</strong> @room.Capacity osoba<br />
+                            <strong>Cena:</strong> @room.PricePerNight.ToString("N2") RSD / noć
+                        </p>
+                        <a asp-action="Details" asp-route-id="@room.Id" class="btn btn-dark w-100">Detalji i rezervacija</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

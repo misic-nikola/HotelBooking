@@ -1,0 +1,49 @@
+﻿@model Hotel.DAL.Models.Room
+@{
+    ViewData["Title"] = "Detalji sobe";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>@Model.Title (soba @Model.RoomNumber)</h2>
+        <p class="text-muted">@Model.Hotel.Name — @Model.Hotel.Address, @Model.Hotel.City</p>
+        <p>@Model.Description</p>
+        <ul>
+            <li>Kapacitet: <strong>@Model.Capacity</strong> osoba</li>
+            <li>Cena po noćenju: <strong>@Model.PricePerNight.ToString("N2") RSD</strong></li>
+        </ul>
+        <a asp-action="Index" class="btn btn-outline-secondary">Nazad na listu</a>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Rezerviši sobu</div>
+            <div class="card-body">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="Reservation" asp-action="Create" method="post">
+                        <input type="hidden" name="roomId" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Datum dolaska</label>
+                            <input type="date" name="checkInDate" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Datum odlaska</label>
+                            <input type="date" name="checkOutDate" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Broj gostiju</label>
+                            <input type="number" name="guestsCount" class="form-control" min="1" max="@Model.Capacity" value="1" required />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Potvrdi rezervaciju</button>
+                    </form>
+                }
+                else
+                {
+                    <p>Za rezervaciju morate biti prijavljeni.</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Prijavi se</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
