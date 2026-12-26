@@ -1,44 +1,26 @@
-\# HotelBooking — Sistem za rezervaciju hotela (RSOK)
+HotelBooking — Sistem za rezervaciju hotela (RSOK)
+Troslojna ASP.NET Core MVC web aplikacija za pretragu, filtriranje i rezervaciju hotelskih soba, razvijena u okviru predmeta Razvoj softvera otvorenog koda.
 
+Arhitektura
+Hotel.DAL — modeli, HotelDbContext, migracije i DbSeeder
+Hotel.BLL — interfejsi, RoomFilter i servisi (provera zauzetosti datuma, obračun cene)
+Hotel.MVC — kontroleri, Cookie autentikacija, Razor pogledi
 
+Tehnologije
+.NET 9
+ASP.NET Core MVC
+Entity Framework Core 9
+SQL Server
 
-Troslojna ASP.NET Core MVC web aplikacija za pretragu, filtriranje i rezervaciju hotelskih soba, razvijena u okviru predmeta RSOK.
+Pokretanje projekta
+Klonirajte repozitorijum i otvorite HotelBooking.sln u Visual Studiju.
+U Hotel.MVC/appsettings.json prilagodite Server= svom SQL Serveru (., .\\SQLEXPRESS ili (localdb)\\MSSQLLocalDB).
+Postavite Hotel.MVC kao startup projekat i pritisnite F5.
 
+Baza HotelBookingDb i početni podaci kreiraju se automatski pri prvom pokretanju. Test nalozi se nalaze u Hotel.DAL/Seed/DbSeeder.cs.
 
+Autori
+Nikola Mišić, Vasa Priljeva, Konstantin Salontaji, Đorđe Zečević
 
-\## Arhitektura
-
-\- \*\*Hotel.DAL\*\* — modeli, `HotelDbContext`, migracije i `DbSeeder`
-
-\- \*\*Hotel.BLL\*\* — interfejsi, `RoomFilter` i servisi (provera zauzetosti datuma, obračun cene)
-
-\- \*\*Hotel.MVC\*\* — kontroleri, Cookie autentikacija, Razor pogledi
-
-
-
-\## Tehnologije
-
-\- .NET 9.0
-
-\- ASP.NET Core MVC
-
-\- Entity Framework Core 9.x
-
-\- SQL Server Express
-
-
-
-
-\## Pokretanje projekta
-
-1\. Klonirajte repozitorijum i otvorite `HotelBooking.sln` u Visual Studio 2022.
-
-2\. Proverite konekcioni string u `Hotel.MVC/appsettings.json` (`Server=.\\\\SQLExpress`).
-
-3\. U \*\*Package Manager Console\*\* (Default project: `Hotel.DAL`) pokrenite:
-
-&#x20;  ```powershell
-
-&#x20;  Update-Database -StartupProject Hotel.MVC
-
-
+Licenca
+MIT — videti fajl LICENSE.
