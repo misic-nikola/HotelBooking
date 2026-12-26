@@ -1,0 +1,109 @@
+﻿@using Hotel.DAL.Models
+@{
+    ViewData["Title"] = "Admin panel";
+    var reservations = ViewBag.Reservations as List<Reservation> ?? new();
+    var rooms = ViewBag.Rooms as List<Room> ?? new();
+    var hotels = ViewBag.Hotels as List<global::Hotel.DAL.Models.Hotel> ?? new();
+}
+
+<h2>Admin panel</h2>
+
+<h4 class="mt-4">Rezervacije</h4>
+<table class="table table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Korisnik</th>
+            <th>Hotel / Soba</th>
+            <th>Period</th>
+            <th>Cena</th>
+            <th>Status</th>
+            <th>Promena statusa</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in reservations)
+        {
+            <tr>
+                <td>@r.User.FullName</td>
+                <td>@r.Room.Hotel.Name (@r.Room.RoomNumber)</td>
+                <td>@r.CheckInDate.ToString("dd.MM.yyyy") - @r.CheckOutDate.ToString("dd.MM.yyyy")</td>
+                <td>@r.TotalPrice.ToString("N2") RSD</td>
+                <td>@r.Status</td>
+                <td>
+                    <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <select name="status" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<ReservationStatus>()"></select>
+                        <button type="submit" class="btn btn-sm btn-primary">Sačuvaj</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="mt-5">Dodaj novu sobu</h4>
+<form asp-action="AddRoom" method="post" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <select name="HotelId" class="form-select" required>
+            @foreach (var h in hotels)
+            {
+                <option value="@h.Id">@h.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="text" name="RoomNumber" class="form-control" placeholder="Broj sobe" required />
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="Title" class="form-control" placeholder="Naziv sobe" required />
+    </div>
+    <div class="col-md-1">
+        <input type="number" name="Capacity" class="form-control" placeholder="Kap." min="1" required />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="PricePerNight" class="form-control" placeholder="Cena" step="50" required />
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-success w-100">Dodaj</button>
+    </div>
+    <div class="col-12">
+        <input type="text" name="Description" class="form-control" placeholder="Opis sobe" />
+    </div>
+</form>
+
+<h4>Postojeće sobe</h4>
+<table class="table table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Hotel</th>
+            <th>Broj</th>
+            <th>Naziv</th>
+            <th>Kapacitet</th>
+            <th>Cena</th>
+            <th>Aktivna</th>
+            <th>Akcija</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rm in rooms)
+        {
+            <tr>
+                <td>@rm.Hotel.Name</td>
+                <td>@rm.RoomNumber</td>
+                <td>@rm.Title</td>
+                <td>@rm.Capacity</td>
+                <td>@rm.PricePerNight.ToString("N2") RSD</td>
+                <td>@(rm.IsActive ? "Da" : "Ne")</td>
+                <td>
+                    @if (rm.IsActive)
+                    {
+                        <form asp-action="DeleteRoom" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@rm.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Deaktiviraj</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
