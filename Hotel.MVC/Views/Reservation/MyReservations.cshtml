@@ -1,0 +1,42 @@
+﻿@using Hotel.DAL.Models
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Moje rezervacije";
+}
+<h2>Moje rezervacije</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Hotel / Soba</th>
+            <th>Dolazak</th>
+            <th>Odlazak</th>
+            <th>Gosti</th>
+            <th>Ukupna cena</th>
+            <th>Status</th>
+            <th>Akcija</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Room.Hotel.Name — @r.Room.Title (@r.Room.RoomNumber)</td>
+                <td>@r.CheckInDate.ToString("dd.MM.yyyy")</td>
+                <td>@r.CheckOutDate.ToString("dd.MM.yyyy")</td>
+                <td>@r.GuestsCount</td>
+                <td>@r.TotalPrice.ToString("N2") RSD</td>
+                <td>@r.Status</td>
+                <td>
+                    @if (r.Status != ReservationStatus.Otkazana)
+                    {
+                        <form asp-action="Cancel" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Otkaži</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
